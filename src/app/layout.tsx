@@ -27,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${anton.variable} ${inter.variable} bg-[#111] font-[family-name:var(--font-inter)] antialiased`}
+        className={`${anton.variable} ${inter.variable} bg-[#050d09] font-[family-name:var(--font-inter)] antialiased`}
       >
         {children}
       </body>

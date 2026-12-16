@@ -52,7 +52,8 @@ const RAW_COMPANIES: Company[] = [
     short: "Mariosoft",
     name: "Mariosoft Solutions",
     area: "Purok Saging, S. Osmeña Street, Lapu-Lapu City",
-    about: TODO_ABOUT,
+    about:
+    "Mariosoft Solutions is a software development firm that builds customized business applications and automated information systems, where I learned how their team uses modern frameworks to deliver scalable, workflow-specific software solutions.",
     lat: 10.3118,
     lon: 123.952,
     mactan: true,
@@ -67,7 +68,8 @@ const RAW_COMPANIES: Company[] = [
     short: "Cubeworks",
     name: "Cubeworks Technology Consulting and Solutions, Inc.",
     area: "Door 7, Ellen's Building, 0775 Jasmin St, Cebu City",
-    about: TODO_ABOUT,
+    about: 
+    "Cubeworks Technology Consulting and Solutions, Inc. specializes in Industrial IoT, automation, and real-time operational monitoring for utilities and manufacturing, where I learned how they integrate physical sensors with cloud analytics platforms to turn operational data into actionable insights.",
     lat: 10.3228,
     lon: 123.8912,
   photos: [
@@ -81,7 +83,8 @@ const RAW_COMPANIES: Company[] = [
     short: "SANSAN",
     name: "SANSAN Global Development Center, Inc.",
     area: "11F, 1 Nito Tower, Archbishop Reyes Avenue, Lahug, Cebu City",
-    about: TODO_ABOUT,
+    about: 
+    "Sansan Global Development Center, Inc. is the Philippine engineering hub of the Tokyo-based cloud software company Sansan, where I learned how cross-border agile teams build scalable cloud tools for enterprise digital transformation.",
     lat: 10.327,
     lon: 123.9055,
    photos: [
@@ -95,7 +98,8 @@ const RAW_COMPANIES: Company[] = [
     short: "RivanIT",
     name: "Rivan IT Cebu",
     area: "Rivan IT Building, V. Rama Ave, Cebu City",
-    about: TODO_ABOUT,
+    about: 
+    "RivanIT is an IT training and certification institute specializing in network engineering, Cisco technologies, and cybersecurity, where I learned how hands-on hardware simulations and practitioner-led labs prepare students for industry certifications.",
     lat: 10.3134,
     lon: 123.8851,
     photos: [
@@ -219,7 +223,7 @@ function TourImage({ src, alt }: { src: string; alt: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
     return (
-      <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-red-950 to-black p-4 text-center text-[11px] leading-relaxed text-gray-400">
+      <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-emerald-950 to-black p-4 text-center text-[11px] leading-relaxed text-gray-400">
         Add photo:
         <br />
         public{src}
@@ -245,7 +249,7 @@ function Panel({ c, onClose }: { c: Company; onClose: () => void }) {
     <div className="border border-white/15 bg-black/85 p-4 backdrop-blur-md">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-red-500">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-emerald-400">
             {c.area}
           </p>
           <h3 className="mt-1 text-sm font-semibold leading-snug">{c.name}</h3>
@@ -253,25 +257,25 @@ function Panel({ c, onClose }: { c: Company; onClose: () => void }) {
         <button
           onClick={onClose}
           aria-label="Close"
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/20 text-[10px] hover:border-red-500"
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/20 text-[10px] hover:border-emerald-400"
         >
           <FaTimes />
         </button>
       </div>
 
-      <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-red-950 to-black">
+      <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-emerald-950 to-black">
         <TourImage key={c.photos[i]} src={c.photos[i]} alt={`${c.name}, photo ${i + 1}`} />
         <button
           onClick={() => setI((i - 1 + n) % n)}
           aria-label="Previous photo"
-          className="absolute left-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-black/60 text-xs hover:bg-red-600"
+          className="absolute left-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-black/60 text-xs hover:bg-emerald-600"
         >
           <FaChevronLeft />
         </button>
         <button
           onClick={() => setI((i + 1) % n)}
           aria-label="Next photo"
-          className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-black/60 text-xs hover:bg-red-600"
+          className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-black/60 text-xs hover:bg-emerald-600"
         >
           <FaChevronRight />
         </button>
@@ -283,8 +287,8 @@ function Panel({ c, onClose }: { c: Company; onClose: () => void }) {
             key={p}
             onClick={() => setI(k)}
             aria-label={`Photo ${k + 1}`}
-            className={`relative aspect-[4/3] flex-1 overflow-hidden border bg-gradient-to-br from-red-950 to-black ${
-              k === i ? "border-red-500" : "border-white/10"
+            className={`relative aspect-[4/3] flex-1 overflow-hidden border bg-gradient-to-br from-emerald-950 to-black ${
+              k === i ? "border-emerald-400" : "border-white/10"
             }`}
           >
             <TourThumb src={p} />
@@ -372,22 +376,22 @@ export default function CebuMap() {
     fit();
 
     /* lights */
-    scene.add(new THREE.HemisphereLight(0xffeeee, 0x220808, 1.0));
+    scene.add(new THREE.HemisphereLight(0xe8fff2, 0x05140c, 1.0));
     const sun = new THREE.DirectionalLight(0xffffff, 1.3);
     sun.position.set(8, 16, 6);
     scene.add(sun);
-    const glow = new THREE.PointLight(0xdc2626, 30, 45);
+    const glow = new THREE.PointLight(0x34d399, 30, 45);
     glow.position.set(-2, 6, -2);
     scene.add(glow);
 
     /* water + land */
     const water = new THREE.Mesh(
       new THREE.CylinderGeometry(19, 19, 0.4, 64),
-      new THREE.MeshStandardMaterial({ color: 0x0f1a24, roughness: 0.35, metalness: 0.4 })
+      new THREE.MeshStandardMaterial({ color: 0x0c1a16, roughness: 0.35, metalness: 0.4 })
     );
     scene.add(water);
-    scene.add(landMesh(MAINLAND, 0x2a2220));
-    scene.add(landMesh(MACTAN, 0x2a2220));
+    scene.add(landMesh(MAINLAND, 0x1c2a22));
+    scene.add(landMesh(MACTAN, 0x1c2a22));
 
     /* bridges across the channel */
     const bridgeMat = new THREE.MeshStandardMaterial({ color: 0x8a8480, roughness: 0.6 });
@@ -444,7 +448,7 @@ export default function CebuMap() {
     const dummy = new THREE.Object3D();
     const cA = new THREE.Color(0x3b3532);
     const cB = new THREE.Color(0x5e514b);
-    const cRed = new THREE.Color(0xb91c1c);
+    const cRed = new THREE.Color(0x059669);
     const tmpC = new THREE.Color();
     blds.forEach((b, i) => {
       dummy.position.set(b.x, 0.5 + b.h / 2, b.z);
@@ -458,7 +462,7 @@ export default function CebuMap() {
     scene.add(bMesh);
 
     /* 3D pin beams + pulsing base */
-    const beamMat = new THREE.MeshBasicMaterial({ color: 0xdc2626 });
+    const beamMat = new THREE.MeshBasicMaterial({ color: 0x34d399 });
     const bases: THREE.Mesh[] = [];
     companies.forEach((c) => {
       const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.5, 8), beamMat);
@@ -551,7 +555,7 @@ export default function CebuMap() {
     <div>
       <div
         ref={wrapRef}
-        className="relative h-[72vh] min-h-[520px] overflow-hidden border border-white/10 bg-gradient-to-b from-[#1a0909] to-[#111]"
+        className="relative h-[72vh] min-h-[520px] overflow-hidden border border-white/10 bg-gradient-to-b from-[#0a1a12] to-[#050d09]"
       >
         {/* 3D canvas */}
         <div ref={mountRef} className="absolute inset-0" />
@@ -584,8 +588,8 @@ export default function CebuMap() {
                 <span
                   className={`grid h-7 w-7 place-items-center rounded-full border-2 text-[11px] font-bold transition ${
                     on
-                      ? "scale-125 border-white bg-red-600"
-                      : "border-red-500 bg-black/80 hover:scale-110"
+                      ? "scale-125 border-white bg-emerald-600"
+                      : "border-emerald-400 bg-black/80 hover:scale-110"
                   }`}
                 >
                   {i + 1}
@@ -624,8 +628,8 @@ export default function CebuMap() {
               onClick={() => setActive(active === c.id ? null : c.id)}
               className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider backdrop-blur transition ${
                 shownId === c.id
-                  ? "border-red-500 bg-red-600"
-                  : "border-white/20 bg-black/60 hover:border-red-500"
+                  ? "border-emerald-400 bg-emerald-600"
+                  : "border-white/20 bg-black/60 hover:border-emerald-400"
               }`}
             >
               <span className="grid h-4 w-4 place-items-center rounded-full bg-white text-[9px] text-black">
