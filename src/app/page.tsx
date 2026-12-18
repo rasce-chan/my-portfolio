@@ -5,6 +5,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import {
   AnimatePresence,
+  animate,
   motion,
   useMotionValue,
   useMotionValueEvent,
@@ -150,11 +151,11 @@ type JournalPage = {
 };
 
 const journal: JournalPage[] = [
-  { title: "MATA Tech", date: "November 25, 2026", note: "Add one short line about this page.", photo: "/photos/journal/mata.journal.jpg" },
-  { title: "Mariosoft", date: "November 25, 2026", note: "Add one short line about this page.", photo: "/photos/journal/mario.journal.jpg" },
-  { title: "Cubeworks", date: "November 26, 2026", note: "Add one short line about this page.", photo: "/photos/journal/cubeworks.journal.jpg" },
-  { title: "Sansan dev.", date: "November 26, 2026", note: "Add one short line about this page.", photo: "/photos/journal/sansan.jpg" },
-  { title: "RivanIT", date: "November 27, 2026", note: "Add one short line about this page.", photo: "/photos/journal/rivanit.journal.jpg" },
+  { title: "Journal entry 1", date: "Add date", note: "Add one short line about this page.", photo: "/photos/journal/journal-1.jpg" },
+  { title: "Journal entry 2", date: "Add date", note: "Add one short line about this page.", photo: "/photos/journal/journal-2.jpg" },
+  { title: "Journal entry 3", date: "Add date", note: "Add one short line about this page.", photo: "/photos/journal/journal-3.jpg" },
+  { title: "Journal entry 4", date: "Add date", note: "Add one short line about this page.", photo: "/photos/journal/journal-4.jpg" },
+  { title: "Journal entry 5", date: "Add date", note: "Add one short line about this page.", photo: "/photos/journal/journal-5.jpg" },
 ];
 
 
@@ -1088,7 +1089,8 @@ function JournalOverlay({ onClose }: { onClose: () => void }) {
                 <span className="relative block h-4 w-4 rounded-full border-2 border-amber-300 bg-[#050d09]" />
               </div>
               <p className="absolute bottom-[4%] left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.25em] text-emerald-400">
-                {page.date ? `  ${page.date}` : ""}
+                Entry {String(idx + 1).padStart(2, "0")}
+                {page.date ? ` · ${page.date}` : ""}
               </p>
 
               {/* branch from the node up to the page */}
@@ -1207,216 +1209,54 @@ function JournalOverlay({ onClose }: { onClose: () => void }) {
   );
 }
 
-/* ---------- intro: seal, then a mascot who greets you ---------- */
-
-/** An original circular seal: a ring of text around an hourglass with branching timelines. */
-function Seal() {
-  return (
-    <svg
-      viewBox="0 0 200 200"
-      className="h-40 w-40 drop-shadow-[0_0_26px_rgba(236,108,12,0.5)] md:h-48 md:w-48"
-      aria-hidden="true"
-    >
-      <defs>
-        <path id="sealArc" d="M 100,100 m -70,0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" />
-      </defs>
-      <circle cx="100" cy="100" r="96" fill="#ec6c0c" />
-      <circle cx="100" cy="100" r="89" fill="none" stroke="#2b1a0f" strokeWidth="2" />
-      <circle cx="100" cy="100" r="56" fill="none" stroke="#2b1a0f" strokeWidth="2" />
-      <text
-        fill="#2b1a0f"
-        fontSize="12"
-        fontWeight="700"
-        fontFamily="ui-monospace, monospace"
-        textLength="436"
-        lengthAdjust="spacing"
-      >
-        <textPath href="#sealArc">STUDENT · PORTFOLIO TIMELINE ·</textPath>
-      </text>
-      {/* hourglass */}
-      <rect x="78" y="64" width="44" height="6" rx="3" fill="#2b1a0f" />
-      <rect x="78" y="116" width="44" height="6" rx="3" fill="#2b1a0f" />
-      <path d="M82 70 H118 C118 86 106 92 102 96 C106 100 118 106 118 116 H82 C82 106 94 100 98 96 C94 92 82 86 82 70 Z" fill="#2b1a0f" />
-      {/* branching timelines */}
-      <path
-        d="M100 122 V132 M100 132 C100 140 84 140 76 148 M100 132 C100 140 116 140 124 148"
-        stroke="#2b1a0f"
-        strokeWidth="3"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <circle cx="76" cy="148" r="3" fill="#2b1a0f" />
-      <circle cx="124" cy="148" r="3" fill="#2b1a0f" />
-    </svg>
-  );
-}
-
-/** An original mascot: a friendly hourglass who waves, blinks, and drops sand. */
-function Mascot() {
-  return (
-    <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}>
-      <svg viewBox="0 0 120 170" className="h-44 w-32 md:h-52 md:w-40" aria-hidden="true">
-        {/* legs + shoes */}
-        <path d="M50 134 V152 M70 134 V152" stroke="#3b2a1a" strokeWidth="4" strokeLinecap="round" />
-        <ellipse cx="45" cy="157" rx="10" ry="5" fill="#e8891c" />
-        <ellipse cx="75" cy="157" rx="10" ry="5" fill="#e8891c" />
-
-        {/* waving arm */}
-        <g>
-          <animateTransform attributeName="transform" type="rotate" values="0 32 62; -22 32 62; 0 32 62" dur="1.3s" repeatCount="indefinite" />
-          <path d="M32 62 L12 40" stroke="#f5c26b" strokeWidth="4.5" strokeLinecap="round" />
-          <circle cx="10" cy="38" r="6" fill="#fff7e6" stroke="#f5c26b" strokeWidth="1.5" />
-        </g>
-        {/* other arm */}
-        <path d="M88 62 L106 84" stroke="#f5c26b" strokeWidth="4.5" strokeLinecap="round" />
-        <circle cx="108" cy="87" r="6" fill="#fff7e6" stroke="#f5c26b" strokeWidth="1.5" />
-
-        {/* caps */}
-        <rect x="22" y="10" width="76" height="11" rx="5" fill="#b45309" />
-        <rect x="22" y="128" width="76" height="11" rx="5" fill="#b45309" />
-        {/* glass */}
-        <path
-          d="M30 21 H90 C90 56 70 70 66 80 C70 90 90 104 90 128 H30 C30 104 50 90 54 80 C50 70 30 56 30 21 Z"
-          fill="rgba(255,240,200,0.22)"
-          stroke="#f5c26b"
-          strokeWidth="3"
-        />
-        {/* sand: top, falling stream, bottom pile */}
-        <path d="M39 56 H81 C77 64 68 71 66 78 H54 C52 71 43 64 39 56 Z" fill="#f59e0b" />
-        <line x1="60" y1="80" x2="60" y2="112" stroke="#f59e0b" strokeWidth="2" strokeDasharray="3 4">
-          <animate attributeName="stroke-dashoffset" values="0;-14" dur="0.6s" repeatCount="indefinite" />
-        </line>
-        <path d="M36 128 C40 112 54 106 60 106 C66 106 80 112 84 128 Z" fill="#f59e0b" />
-
-        {/* face */}
-        <ellipse cx="49" cy="36" rx="7" ry="9" fill="#fff">
-          <animate attributeName="ry" values="9;9;1;9;9" keyTimes="0;0.9;0.93;0.96;1" dur="4s" repeatCount="indefinite" />
-        </ellipse>
-        <ellipse cx="71" cy="36" rx="7" ry="9" fill="#fff">
-          <animate attributeName="ry" values="9;9;1;9;9" keyTimes="0;0.9;0.93;0.96;1" dur="4s" repeatCount="indefinite" />
-        </ellipse>
-        <circle cx="51" cy="37" r="3.5" fill="#2b1a0f" />
-        <circle cx="69" cy="37" r="3.5" fill="#2b1a0f" />
-        <path d="M52 49 Q60 56 68 49" stroke="#2b1a0f" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-      </svg>
-    </motion.div>
-  );
-}
-
-/**
- * Intro screen: an orange seal with an ENTER button. Clicking it shrinks the
- * seal away and a mascot appears, typing out a greeting in a speech bubble.
- * NEXT moves through the lines, then the screen lifts like a curtain.
- */
-function Intro({ onDone }: { onDone: () => void }) {
-  const first = NAME.split(" ")[0];
-  const lines = [
-    "Hi! I'm Sandy, your guide through this timeline.",
-    `Every branch ahead is part of ${first}'s journey: projects, a résumé, and a learning journal. Shall we begin?`,
-  ];
-
-  const [stage, setStage] = useState<"seal" | "talk">("seal");
-  const [line, setLine] = useState(0);
-  const [typed, setTyped] = useState(0);
-  const text = lines[line];
-  const typing = typed < text.length;
-
+/** Full-screen intro: counts 0 to 100, then slides up to reveal the page. */
+function Loader({ onDone }: { onDone: () => void }) {
+  const [count, setCount] = useState(0);
+  const doneRef = useRef(onDone);
   useEffect(() => {
-    if (stage !== "talk") return;
-    setTyped(0);
-    const id = setInterval(() => {
-      setTyped((n) => (n < text.length ? n + 1 : n));
-    }, 30);
-    return () => clearInterval(id);
-  }, [stage, line, text]);
-
-  const next = () => {
-    if (stage === "seal") {
-      setStage("talk");
-      return;
-    }
-    if (typing) {
-      setTyped(text.length); // finish the sentence instantly
-      return;
-    }
-    if (line < lines.length - 1) setLine(line + 1);
-    else onDone();
-  };
-
-  const nextRef = useRef(next);
-  useEffect(() => {
-    nextRef.current = next;
+    doneRef.current = onDone;
   });
+
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter") nextRef.current();
+    let timer: ReturnType<typeof setTimeout>;
+    const controls = animate(0, 100, {
+      duration: 2.2,
+      ease: [0.65, 0, 0.35, 1],
+      onUpdate: (v) => setCount(Math.round(v)),
+      onComplete: () => {
+        timer = setTimeout(() => doneRef.current(), 350);
+      },
+    });
+    return () => {
+      controls.stop();
+      clearTimeout(timer);
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   return (
     <motion.div
-      className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_50%_25%,#4b3220_0%,#2b1a0f_60%,#1b100a_100%)] px-6 text-[#f3e8d6]"
+      className="fixed inset-0 z-[200] flex flex-col justify-between bg-[#050d09] p-6 text-white md:p-10"
       exit={{ y: "-100%" }}
       transition={{ duration: 0.9, ease }}
     >
-      <AnimatePresence mode="wait">
-        {stage === "seal" ? (
-          <motion.div
-            key="seal"
-            className="flex flex-col items-center text-center"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.5, y: -30 }}
-            transition={{ duration: 0.7, ease }}
-          >
-            <motion.div animate={{ scale: [1, 1.03, 1] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}>
-              <Seal />
-            </motion.div>
-            <h1 className={`${display} mt-8 text-3xl tracking-wide md:text-5xl`}>Welcome to my timeline</h1>
-            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.35em] text-[#e8891c]">
-              Across every branch
-            </p>
-            <button
-              onClick={next}
-              className="mt-8 border border-[#c8742a] px-8 py-2.5 font-[family-name:var(--font-anton,Impact)] text-xs uppercase tracking-[0.3em] text-[#e8891c] transition duration-300 hover:bg-[#e8891c] hover:text-[#2b1a0f] hover:shadow-[0_0_24px_rgba(232,137,28,0.5)]"
-            >
-              Enter
-            </button>
-          </motion.div>
-        ) : (
-          <motion.div
-            key="talk"
-            className="flex flex-col items-center"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
-          >
-            <div className="relative mb-5 max-w-xs rounded-xl bg-[#f6efe3] px-4 py-3 text-left font-mono text-xs leading-relaxed text-[#2b1a0f] shadow-lg md:max-w-md md:text-sm">
-              {text.slice(0, typed)}
-              <span className="ml-0.5 inline-block h-3 w-[2px] animate-pulse bg-[#2b1a0f] align-middle" />
-              <span className="absolute -bottom-1.5 left-10 h-3 w-3 rotate-45 bg-[#f6efe3]" />
-            </div>
-            <Mascot />
-            <button
-              onClick={next}
-              className={`mt-6 border border-[#c8742a] px-7 py-2 font-[family-name:var(--font-anton,Impact)] text-xs uppercase tracking-[0.3em] text-[#e8891c] transition duration-300 hover:bg-[#e8891c] hover:text-[#2b1a0f] ${
-                typing ? "pointer-events-none opacity-0" : "opacity-100"
-              }`}
-            >
-              {line < lines.length - 1 ? "Next" : "Enter site"}
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div className="flex items-start justify-between text-[11px] font-semibold uppercase tracking-[0.3em]">
+        <span>{NAME}</span>
+        <span className="text-emerald-400">Portfolio</span>
+      </div>
 
-      <button
-        onClick={onDone}
-        className="absolute bottom-6 right-6 font-mono text-[10px] uppercase tracking-[0.3em] text-[#f3e8d6]/50 transition hover:text-[#e8891c]"
-      >
-        Skip intro
-      </button>
+      <div>
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-gray-400">
+          Mapping the timeline
+        </p>
+        <p className={`${display} text-[clamp(5rem,20vw,14rem)] tabular-nums`}>
+          {count}
+          <span className="text-emerald-400">%</span>
+        </p>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 h-1 bg-white/10">
+        <div className="h-full bg-emerald-400" style={{ width: `${count}%` }} />
+      </div>
     </motion.div>
   );
 }
@@ -1514,7 +1354,7 @@ export default function Home() {
         <Cursor />
 
         <AnimatePresence>
-          {!loaded && <Intro onDone={() => setLoaded(true)} />}
+          {!loaded && <Loader onDone={() => setLoaded(true)} />}
         </AnimatePresence>
 
         <AnimatePresence>
