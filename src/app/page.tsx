@@ -151,11 +151,11 @@ type JournalPage = {
 };
 
 const journal: JournalPage[] = [
-  { title: "Journal entry 1", date: "Add date", note: "Add one short line about this page.", photo: "/photos/journal/journal-1.jpg" },
-  { title: "Journal entry 2", date: "Add date", note: "Add one short line about this page.", photo: "/photos/journal/journal-2.jpg" },
-  { title: "Journal entry 3", date: "Add date", note: "Add one short line about this page.", photo: "/photos/journal/journal-3.jpg" },
-  { title: "Journal entry 4", date: "Add date", note: "Add one short line about this page.", photo: "/photos/journal/journal-4.jpg" },
-  { title: "Journal entry 5", date: "Add date", note: "Add one short line about this page.", photo: "/photos/journal/journal-5.jpg" },
+ { title: "MATA Tech", date: "November 25, 2026", note: "MATA Tech", photo: "/photos/journal/mata.journal.jpg" },
+  { title: "Mariosoft", date: "November 25, 2026", note: "Mariosoft", photo: "/photos/journal/mario.journal.jpg" },
+  { title: "Cubeworks", date: "November 26, 2026", note: "Cubeworks", photo: "/photos/journal/cubeworks.journal.jpg" },
+  { title: "Sansan dev.", date: "November 26, 2026", note: "Sansan dev", photo: "/photos/journal/sansan.jpg" },
+  { title: "RivanIT", date: "November 27, 2026", note: "RivanIT", photo: "/photos/journal/rivanit.journal.jpg" },
 ];
 
 
